@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>OATH: Sell, and you pay</title>
+<meta name="claude:search" content="The pre-launch site for OATH, where a coin creator locks SOL that holders can claim if the creator sells early. A graphite and electric cyan page with an engraved seal that splits when you press the dev sells button, plus an oath builder and payout estimate.">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Instrument+Serif:ital@1&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#0a0d12;--ink:#04070a;--ice:#e8eef7;--mint:#54e1ff;--red:#ff6b81;--line:#ffffff38;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;background:var(--blue)}
+body{background:var(--blue);color:var(--ice);font:400 17px/1.6 Archivo,system-ui,sans-serif}
+.w{max-width:1160px;margin:auto;padding-inline:24px}
+a{color:inherit;text-decoration:none}
+.m{font:500 12px 'IBM Plex Mono',monospace;letter-spacing:.14em;text-transform:uppercase}
+h1,h2{font-weight:900;font-stretch:118%;letter-spacing:-.035em;line-height:.94}
+h1{font-size:clamp(50px,8.2vw,112px);margin:20px 0 26px}
+h2{font-size:clamp(32px,5vw,62px);margin-bottom:40px}
+em{font-family:'Instrument Serif',Georgia,serif;font-weight:400;letter-spacing:-.01em;color:var(--mint)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-stretch:125%;font-size:22px}
+nav{display:flex;align-items:center;justify-content:space-between;padding-block:18px}
+.links{display:flex;gap:30px;font-weight:600;font-size:15px}
+.btn{display:inline-block;background:var(--ice);color:var(--ink);border:1.5px solid var(--ice);border-radius:8px;padding:14px 22px;font:700 15px Archivo,sans-serif;cursor:pointer}
+.btn:hover{background:var(--mint);border-color:var(--mint)}.ghost{background:none;color:var(--ice);border-color:var(--line)}.ghost:hover{color:var(--ink)}
+:focus-visible{outline:3px solid var(--mint);outline-offset:2px}
+.status{border-block:1px solid var(--line);padding:12px 0}
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center;padding-block:64px 80px}
+.lead{font-size:19px;max-width:460px;margin-bottom:30px}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+.panel{background:var(--ice);color:var(--ink);border-radius:18px;padding:22px;box-shadow:14px 14px 0 var(--ink)}
+.top{display:flex;justify-content:space-between}
+#seal{display:block;width:min(100%,250px);margin:6px auto;overflow:visible;color:var(--blue)}
+.half{transition:transform .5s cubic-bezier(.3,1.6,.5,1);transform-origin:center}
+.broke #seal{color:var(--red)}.broke #l{transform:translate(-16px,4px) rotate(-9deg)}.broke #r{transform:translate(16px,-4px) rotate(9deg)}
+.fields{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:12px}
+input:not([type=range]){width:100%;font:800 18px Archivo,sans-serif;padding:10px;border:1.5px solid #04070a33;border-radius:8px;background:#fff;color:var(--ink)}
+.panel .btn{width:100%;background:var(--ink);color:var(--ice);border-color:var(--ink)}
+.say{text-align:center;font-weight:700;margin:4px 0 14px;overflow-wrap:anywhere}
+.sec{background:var(--ice);color:var(--ink)}.sec em{color:var(--blue)}.dark{background:var(--ink)}
+.pad{padding-block:96px}
+.three{display:grid;grid-template-columns:repeat(3,1fr);border-top:2px solid var(--ink)}
+.three div{padding:28px 28px 0 0}.three b{display:block;font-size:80px;font-stretch:125%;color:var(--blue);line-height:1}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:56px}
+input[type=range]{width:100%;accent-color:var(--mint);height:40px}
+.num{font-size:clamp(56px,9vw,120px);font-weight:900;font-stretch:110%;line-height:1;color:var(--mint);overflow-wrap:anywhere}
+details{border-bottom:1.5px solid #04070a33;padding:20px 0}summary{font-weight:800;font-size:20px;cursor:pointer}
+.word{font-size:25vw;font-weight:900;font-stretch:125%;line-height:.75;text-align:center;overflow:hidden;color:var(--ice);letter-spacing:-.05em;padding-top:48px}
+@media(max-width:860px){.hero,.two,.three{grid-template-columns:1fr}.hero{gap:40px;padding-block:36px 56px}.links{display:none}.pad{padding-block:64px}h1{font-size:clamp(44px,14vw,84px)}.row .btn{flex:1 1 100%;text-align:center}.panel{box-shadow:8px 8px 0 var(--ink)}}
+.panel{background:#111821;color:var(--ice);border:1px solid #54e1ff33;box-shadow:0 30px 70px -30px #000}
+#seal{color:var(--mint)}.broke #seal{color:var(--red)}
+input:not([type=range]){background:#0a0d12;color:var(--ice);border-color:#54e1ff40}
+.panel .btn,.btn{background:var(--mint);border-color:var(--mint);color:var(--ink)}.btn:hover{background:var(--ice);border-color:var(--ice)}
+.ghost{background:none;color:var(--ice);border-color:var(--line)}
+.sec{background:#0e141b;color:var(--ice)}.sec em,.three b{color:var(--mint)}.three{border-color:#54e1ff55}details{border-color:#54e1ff33}.word{color:#54e1ff}
+@media(max-width:860px){.panel{box-shadow:0 20px 50px -25px #000}}
+nav{position:relative;gap:12px}.acts{display:flex;gap:8px}#menu{display:none}
+.btn{transition:transform .12s,background .2s}.btn:active{transform:scale(.96)}
+#toast{position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));max-width:420px;margin:auto;background:var(--ice);color:var(--ink);padding:14px 18px;border-radius:10px;font-weight:700;text-align:center;z-index:20;opacity:0;pointer-events:none;transition:.25s;transform:translateY(12px)}#toast.on{opacity:1;transform:none}
+@media(max-width:860px){#menu{display:block}nav .btn{padding:10px 12px;font-size:13px}.links.open{display:flex;flex-direction:column;gap:4px;position:absolute;top:100%;left:16px;right:16px;z-index:15;background:#111821;border:1px solid var(--line);border-radius:12px;padding:12px 18px}.links a{padding:10px 0}}
+@media(max-width:380px){.fields{grid-template-columns:1fr 1fr}.fields label:first-child{grid-column:1/-1}}
+.meter{height:12px;border-radius:9px;background:#ffffff1a;overflow:hidden;margin:14px 0}.meter i{display:block;height:100%;background:var(--mint);transition:width .4s}
+#img{display:block;width:100%;border-radius:14px;border:1px solid var(--line);margin-top:20px}#img:not([src]){display:none}
+.rules{list-style:none;padding:0;counter-reset:r;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:0 40px}.rules li{counter-increment:r;border-top:1px solid var(--line);padding:22px 0}.rules li::before{content:'Rule ' counter(r);display:block;color:var(--mint);font:500 12px 'IBM Plex Mono',monospace;text-transform:uppercase}
+textarea{width:100%;font:700 15px 'IBM Plex Mono',monospace;padding:10px;border:1.5px solid #54e1ff40;border-radius:8px;background:#0a0d12;color:var(--ice)}
+.fl label{display:block;margin-bottom:16px;font-weight:700}.fl input,.fl textarea{margin-top:6px}
+input[type=checkbox]{width:auto;margin-right:10px;accent-color:var(--mint)}
+#rlist{list-style:none;padding:0;margin:12px 0}#rlist li{padding:8px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere;font-size:15px}#rlist li.bad{color:var(--red)}#rlist a{color:var(--mint);text-decoration:underline}
+.btn:disabled{opacity:.35;cursor:not-allowed;transform:none}
+.stat{border:1px solid var(--line);border-radius:12px;padding:18px;flex:1 1 200px}.stat b{display:block;font-size:34px}
+.tabs2{display:flex;gap:8px;flex-wrap:wrap;margin:24px 0}.tabs2 .btn[aria-pressed=true]{background:var(--mint);color:var(--ink)}
+.empty{border:1px dashed var(--line);border-radius:12px;padding:32px;text-align:center}
+.ft{border-top:1px solid var(--line);padding:64px 0 28px;background:#07090d}
+.fg{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:40px}.fg a:not(.logo){display:block;padding:6px 0;color:var(--ice);opacity:.85}.fg a:not(.logo):hover{color:var(--mint);opacity:1}.fg .m{color:var(--mint);margin-bottom:8px}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--red);margin-right:8px}
+.risk{margin-top:48px;padding-top:24px;border-top:1px solid var(--line);font-size:14px;color:#e8eef7b3;max-width:760px}
+.fb{display:flex;justify-content:space-between;margin-top:28px;font-size:14px;color:#e8eef7b3}
+@media(max-width:860px){.fg{grid-template-columns:1fr 1fr}.fg>div:first-child{grid-column:1/-1}}
+#cp{position:fixed;inset:0;background:#000a;display:none;align-items:flex-start;justify-content:center;padding-top:12vh;z-index:30}#cp.on{display:flex}#cp>div{background:#111821;border:1px solid var(--line);border-radius:14px;width:min(520px,92vw);padding:12px}#cp input{margin:0 0 8px}#cp a{display:block;padding:12px;border-radius:8px}#cp a:hover,#cp a:focus{background:#54e1ff22}
+.tw{overflow-x:auto}.tbl{width:100%;border-collapse:collapse;font-size:14px}.tbl th{text-align:left;font:500 11px 'IBM Plex Mono',monospace;text-transform:uppercase;color:var(--mint);padding:8px 6px}.tbl td{padding:8px 6px;border-top:1px solid var(--line);overflow-wrap:anywhere}
+@media(max-width:860px){#kbtn{display:none}}
+@media(min-width:861px){.links a,.acts button{white-space:nowrap}}.links{gap:28px}nav{gap:20px}
+body{background:radial-gradient(1200px 500px at 70% -10%,#54e1ff14,transparent 60%),var(--blue)}
+.panel{box-shadow:0 0 0 1px #54e1ff22,0 30px 80px -30px #54e1ff33}
+@media(max-width:1100px){#kbtn{display:none}}
+</style></head><body><div id='cp' role='dialog' aria-label='Search'><div><input id='cpi' placeholder='Jump to...' autocomplete='off'><div id='cpl'></div></div></div>
+<nav class="w"><a class="logo" href="#"><svg width="36" height="36" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#e8eef7"/><path d="M20 8a7 7 0 0 1 3.5 13L27 32H13l3.5-11A7 7 0 0 1 20 8Z" fill="#0a0d12"/></svg>OATH</a>
+<div class="links" id="links"><a href="#how">How it works</a><a href="#create">Create</a><a href="#dash">Dashboard</a><a href="#sim">Simulator</a><a href="#rules">Rules</a></div><div class="acts"><button class="btn ghost" id="kbtn">Search ⌘K</button><button class="btn" id="wal">Connect wallet</button><button class="btn ghost" id="menu" aria-expanded="false" aria-controls="links">Menu</button></div></nav>
+<div id="toast" role="status"></div>
+<div class="status"><div class="w m">Locks open after audit · No OATH token or contract address · Never send SOL to anyone<span id="slot"></span></div></div>
+<header class="w hero"><div>
+<p class="m">Creator bonds on Solana</p>
+<h1>Sell, and<br>you <em>pay.</em></h1>
+<p class="lead">A creator locks SOL behind their word. If their declared wallets sell early, holders claim it.</p>
+<div class="row"><a class="btn" href="#join">Become a founding creator</a><a class="btn ghost" href="#how">How it works</a></div></div>
+<div class="panel" id="panel"><div class="top m"><span>Draft oath</span><span id="state">Unbroken</span></div>
+<svg id="seal" viewBox="-110 -110 220 220" aria-hidden="true"><defs><clipPath id="cl"><path d="M-120-120H4.9L-13.1-40 12.9 5-9.1 50 4.9 120H-120Z"/></clipPath><clipPath id="cr"><path d="M120-120H4L-14-40 12 5-10 50 4 120H120Z"/></clipPath>
+<g id="art" fill="none" stroke="currentColor"><g id="ro" stroke-width=".6"></g><circle r="104" stroke-width="6" stroke-dasharray="2 4.53"/><circle r="94" stroke-width="2"/><circle r="50" fill="#111821" stroke-width="7"/><path d="M0-30a14 14 0 0 1 7 26L14 28H-14L-7-4A14 14 0 0 1 0-30Z" fill="currentColor" stroke="none"/></g></defs>
+<g class="half" id="l"><use href="#art" clip-path="url(#cl)"/></g><g class="half" id="r"><use href="#art" clip-path="url(#cr)"/></g></svg>
+<p class="say" id="say" role="status"></p>
+<div class="fields"><label class="m">Ticker<input id="n" maxlength="8" value="MOON"></label><label class="m">SOL<input id="d" type="number" min="1" value="20"></label><label class="m">Days<input id="l2" type="number" min="1" value="14"></label></div>
+<button class="btn" id="sell">Make the dev sell</button></div></header>
+<main>
+<section class="sec pad" id="how"><div class="w"><h2>Three steps.<br><em>No “trust me”.</em></h2><div class="three">
+<div><b>1</b><h3>Lock</h3><p>The creator deposits SOL, picks a period and declares their wallets.</p></div>
+<div><b>2</b><h3>Watch</h3><p>The deposit, wallets and countdown sit on one public page.</p></div>
+<div><b>3</b><h3>Settle</h3><p>Kept: it returns, less a small fee. Broken: holders claim it.</p></div></div></div></section>
+<section class='pad' id='create'><div class='w'><h2>Create your <em>oath.</em></h2><div class='two'><div class='fl'>
+<label>Coin name<input id='cname' maxlength='32' placeholder='Moon Cat'></label>
+<label>Ticker<input id='ctick' maxlength='10' placeholder='MOON'></label>
+<label>Token mint address<input id='cmint' placeholder='Paste the mint address' spellcheck='false'></label>
+<label>Other wallets you control that hold this coin (one per line)<textarea id='cw' rows='3' spellcheck='false'></textarea></label>
+<label>Collateral in SOL (minimum 0.1)<input id='ccol' type='number' min='0.1' step='0.1' value='1'></label>
+<label>Commitment in days (7 to 365)<input id='cdays' type='number' min='7' max='365' value='14'></label></div>
+<div class='panel'><p class='m'>Review before signing</p><ul id='rlist'></ul>
+<label style='display:block;font-size:15px'><input type='checkbox' id='ack'>I understand wallets I don’t declare are not monitored, and OATH can’t stop sales from them.</label>
+<p style='margin:16px 0'><button class='btn' id='lock' disabled>Lock SOL</button></p><p id='lockmsg' class='m' role='status'></p></div></div></div></section>
+<section class='sec pad' id='dash'><div class='w'><h2>Your <em>dashboard.</em></h2>
+<div class='row'><div class='stat'><span class='m'>Total SOL locked</span><b>—</b></div><div class='stat'><span class='m'>Total SOL distributed</span><b>—</b></div><div class='stat'><span class='m'>Wallet balance</span><b id='dbal'>—</b></div></div>
+<p class='m' style='margin-top:12px'>Totals appear once the program is deployed and indexed. Nothing here is estimated.</p>
+<div class='tabs2' id='dtabs'></div><div class='empty' id='dpanel' role='status'></div>
+<h3 style='margin:40px 0 10px'>Look up an address</h3><div class='row'><input id='lk' placeholder='Oath, wallet or mint address' style='flex:1 1 260px;max-width:520px' spellcheck='false'><button class='btn' id='lkb'>View on Solscan</button></div></div></section>
+<section class="dark pad" id="claim"><div class="w two"><div><h2>If it breaks, <em>what’s yours?</em></h2><p>Based on your average share of eligible holdings before the breach. It may be far less than your loss.</p></div>
+<div><label for="s">Your share: <strong id="sv"></strong></label><input type="range" id="s" min="1" max="20" value="4"><div class="num" id="pay" role="status"></div><p class="m" id="of"></p></div></div></section>
+<section class="sec pad" id="faq"><div class="w two"><h2>Straight <em>answers.</em></h2><div>
+<details open><summary>Does this make a coin rug-proof?</summary><p>No. It covers declared wallets only, and a creator can hide others.</p></details>
+<details><summary>Can someone buy at the last second?</summary><p>Payouts follow average holdings before the breach, so late buys count for little.</p></details>
+<details><summary>Is OATH live?</summary><p>You can write a draft and connect a wallet. Locking SOL is not open yet.</p></details></div></div></section>
+<section class='dark pad' id='sim'><div class='w'><h2>Test the <em>payout rules.</em></h2><div class='two'><div class='fl'><label>Holders: name or address, balance, hours held, optional role (creator or pool)<textarea id='sl' rows='8' spellcheck='false'>Ana,50000,200
+Ben,20000,100
+Cleo,30000,30
+Dev,200000,200,creator
+Pool,400000,200,pool
+Eli,100000,5</textarea></label><label>Collateral in SOL<input id='sc' type='number' min='0.1' step='0.1' value='10'></label><p class='m'>A calculator using the published rules, not on-chain data. Eligible after 24h; weight is balance times hours held, capped at 7 days.</p></div><div class='tw'><table class='tbl'><thead><tr><th>Holder</th><th>Status</th><th>Share</th><th>Payout</th></tr></thead><tbody id='sb'></tbody></table><p id='sn' class='m' role='status' style='margin-top:12px'></p></div></div></div></section>
+<section class="dark pad" id="card"><div class="w two"><div><h2>Make it <em>public.</em></h2><p>Turn your draft into a card for your community. Press and hold, or right-click, to save it.</p><p style="margin-top:22px"><button class="btn" id="mk">Create my oath card</button></p><img id="img" alt="Your oath card"></div>
+<div><h3>How strong is your oath?</h3><label for="mc">Your coin’s market value in SOL</label><input id="mc" type="number" min="1" value="400"><div class="meter"><i id="mi"></i></div><p id="st" role="status"></p></div></div></section>
+<section class="sec pad" id="rules"><div class="w"><h2>The rules, <em>in plain words.</em></h2><ol class="rules"><li>Declare every wallet you control that holds the coin.</li><li>Selling or moving tokens out of a declared wallet breaks the oath.</li><li>A kept oath returns the deposit, less a fee shown before you lock.</li><li>A broken oath goes to eligible holders. Creator wallets and the liquidity pool are excluded.</li><li>Once locked, the deposit and end date can’t be reduced.</li><li>An oath is not a safety rating and doesn’t protect against price falls.</li></ol><p class="m">Planned rules. Final terms will be published before locks open.</p></div></section>
+<section class="pad" id="join"><div class="w two"><h2>Would your dev <em>swear it?</em></h2><div><p class="lead">Fill in your draft oath, then post it on X to ask for a founding spot.</p><a class="btn" id="xp" target="_blank" rel="noopener" href="https://x.com/intent/post">Post my pledge on X</a></div></div></section>
+</main>
+<footer class="ft"><div class="w"><div class="fg"><div><a class="logo" href="#"><svg width="32" height="32" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#e8eef7"/><path d="M20 8a7 7 0 0 1 3.5 13L27 32H13l3.5-11A7 7 0 0 1 20 8Z" fill="#0a0d12"/></svg>OATH</a><p style="margin-top:14px;max-width:300px;color:var(--mint)">Sell, and you pay.</p><p class="m" style="margin-top:14px"><span class="dot"></span>Locks not open yet</p></div>
+<div><p class="m">Product</p><a href="#create">Create an oath</a><a href="#dash">Dashboard</a><a href="#claim">Payout estimate</a><a href="#card">Oath card</a></div>
+<div><p class="m">Learn</p><a href="#how">How it works</a><a href="#rules">Rules</a><a href="#faq">FAQ</a></div>
+<div><p class="m">Network</p><a href="https://solscan.io" target="_blank" rel="noopener">Solscan</a><a href="https://solana.com" target="_blank" rel="noopener">Solana</a><span style="display:block;padding:6px 0;color:var(--mint)">Testing on devnet</span></div></div>
+<p class="risk">An oath only covers the wallets a creator declares. It cannot stop sales from other wallets and does not protect against price falls. OATH is not an offer, investment advice or a safety rating. Never send SOL to anyone claiming to be OATH.</p>
+<div class="fb"><span>© 2026 OATH</span><a href="#">Back to top ↑</a></div></div></footer>
+<script>
+const $=i=>document.getElementById(i);
+let r='';for(let i=0;i<36;i++)r+=`<ellipse rx="90" ry="38" transform="rotate(${i*5})"/>`;$('ro').innerHTML=r;
+let broke=false;
+function draw(){const n=$('n').value.trim().replace(/^\$+/,'').toUpperCase()||'COIN',d=Math.max(0,+$('d').value),l=Math.max(1,+$('l2').value),s=+$('s').value;
+$('panel').classList.toggle('broke',broke);$('state').textContent=broke?'Broken':'Unbroken';
+$('say').textContent=broke?'$'+n+' dev sold. '+d+' SOL goes to holders.':d+' SOL says the $'+n+' dev holds for '+l+(l===1?' day.':' days.');
+$('sell').textContent=broke?'Restore the oath':'Make the dev sell';
+$('sv').textContent=s+'%';$('pay').textContent=(d*s/100).toFixed(2)+' SOL';$('of').textContent='Of a '+d+' SOL draft deposit';
+$('xp').href='https://x.com/intent/post?text='+encodeURIComponent('I want to be a founding creator on OATH. My planned pledge: '+d+' SOL, $'+n+', '+l+' days. Not locked yet.')}
+try{const v=JSON.parse(localStorage.getItem('oathDraft'));if(v)['n','d','l2'].forEach((i,k)=>$(i).value=v[k])}catch(e){}
+let tt;function toast(m){$('toast').textContent=m;$('toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('toast').classList.remove('on'),3500)}
+function strength(){const p=Math.max(0,+$('d').value)/Math.max(1,+$('mc').value)*100;$('mi').style.width=Math.min(100,p*5)+'%';$('st').textContent=p.toFixed(1)+'% of market value is backed: '+(p<2?'light.':p<10?'meaningful.':'heavy.')+' Based on the figures you type.'}
+$('mc').oninput=strength;$('d').addEventListener('input',strength);
+$('mk').onclick=async()=>{await document.fonts.ready;const c=document.createElement('canvas');c.width=1200;c.height=675;const g=c.getContext('2d');
+g.fillStyle='#0a0d12';g.fillRect(0,0,1200,675);g.strokeStyle='#54e1ff';g.lineWidth=1;for(let i=0;i<36;i++){g.beginPath();g.ellipse(930,330,210,88,i*Math.PI/36,0,7);g.stroke()}
+g.fillStyle='#0a0d12';g.beginPath();g.arc(930,330,92,0,7);g.fill();g.lineWidth=14;g.stroke();g.fillStyle='#54e1ff';g.beginPath();g.arc(930,310,26,0,7);g.fill();g.fillRect(917,320,26,62);
+const t=(s,x,y,f,col)=>{g.fillStyle=col||'#e8eef7';g.font=f+'px Archivo, sans-serif';g.fillText(s,x,y,620)};
+t('OATH',72,100,'900 44');t('$'+($('n').value.trim().replace(/^\$+/,'').toUpperCase()||'COIN'),72,290,'900 110','#54e1ff');
+t(Math.max(0,+$('d').value)+' SOL pledged',72,385,'800 58');t('for '+Math.max(1,+$('l2').value)+' days',72,450,'500 40');t('Planned pledge. Nothing is locked yet.',72,600,'500 28','#ff6b81');
+$('img').src=c.toDataURL('image/png');toast('Your card is ready.')};
+strength();
+['n','d','l2','s'].forEach(i=>$(i).oninput=()=>{draw();try{localStorage.setItem('oathDraft',JSON.stringify(['n','d','l2'].map(k=>$(k).value)))}catch(e){}});
+$('sell').onclick=()=>{broke=!broke;draw();toast(broke?'Oath broken. This is a preview.':'Oath restored.')};draw();
+function menu(o){$('links').classList.toggle('open',o);$('menu').setAttribute('aria-expanded',o)}
+$('menu').onclick=()=>menu(!$('links').classList.contains('open'));$('links').onclick=()=>menu(false);
+let key=null;$('wal').onclick=async()=>{const p=window.phantom?.solana||window.solana;
+if(!p){toast('No Solana wallet found. On a phone, open this site inside your wallet app.');return}
+try{if(key){await p.disconnect();key=null;$('wal').textContent='Connect wallet';toast('Wallet disconnected.')}else{const r=await p.connect();key=(r?.publicKey||p.publicKey).toString();$('wal').textContent=key.slice(0,4)+'…'+key.slice(-4);toast('Wallet connected. No funds move.')}}catch(e){toast('Wallet request was not completed.')}};
+const CLUSTER='devnet',RPC='https://api.devnet.solana.com',PROGRAM_ID=null,B58=/^[1-9A-HJ-NP-Za-km-z]{32,44}$/;let bal=null,mi=null,hold=null,vt,vseq=0;
+const sol=(p,c)=>'https://solscan.io/'+p+'?cluster='+CLUSTER;
+async function getBal(){if(!key)return;try{const r=await fetch(RPC,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({jsonrpc:'2.0',id:1,method:'getBalance',params:[key]})});const j=await r.json();bal=j.result.value/1e9}catch(e){bal=null}render();verify()}
+function render(){$('wal').textContent=key?key.slice(0,4)+'...'+key.slice(-4)+(bal!=null?' · '+bal.toFixed(2)+' SOL':''):'Connect wallet';$('dbal').textContent=key?(bal!=null?bal.toFixed(3)+' SOL':'Unavailable'):'—';dash();review()}
+$('wal').onclick=async()=>{const p=window.phantom?.solana||window.solana;if(!p){toast('No Solana wallet found. On a phone, open this site inside your wallet app.');return}
+try{if(key){await p.disconnect();key=null;bal=null;toast('Wallet disconnected.')}else{const r=await p.connect();key=(r?.publicKey||p.publicKey).toString();toast('Wallet connected on '+CLUSTER+'. No funds move.');getBal()}}catch(e){toast('Wallet request was not completed.')}render()};
+function li(t,bad,href){const l=document.createElement('li');if(bad)l.className='bad';if(href){const a=document.createElement('a');a.href=href;a.target='_blank';a.rel='noopener';a.textContent=t;l.append(a)}else l.textContent=t;$('rlist').append(l)}
+function review(){const mint=$('cmint').value.trim(),col=+$('ccol').value,days=+$('cdays').value,others=$('cw').value.split(/\s+/).filter(Boolean),all=(key?[key]:[]).concat(others),errs=[];
+if(!key)errs.push('Connect your wallet first.');if(!$('cname').value.trim()||!$('ctick').value.trim())errs.push('Enter the coin name and ticker.');
+if(!B58.test(mint))errs.push('Enter a valid token mint address.');if(others.some(w=>!B58.test(w)))errs.push('Some declared wallets are not valid addresses.');
+if(new Set(all).size!==all.length)errs.push('Duplicate wallet addresses.');if(all.length>8)errs.push('Declare at most 8 wallets.');
+if(!(col>=0.1))errs.push('Minimum collateral is 0.1 SOL.');if(!(days>=7&&days<=365))errs.push('Duration must be 7 to 365 days.');if(bal!=null&&col>bal-0.01)errs.push('Not enough SOL (keep a little for fees).');
+$('rlist').textContent='';li('Coin: '+($('cname').value.trim()||'—')+' ($'+($('ctick').value.trim().toUpperCase()||'—')+')');
+if(B58.test(mint))li('Mint: '+mint,false,sol('token/'+mint));li('Declared wallets: '+all.length+' (your connected wallet is included)');
+li('Collateral: '+(col>0?col:'—')+' SOL, held by the program until settlement');if(days>=7&&days<=365)li('Ends: '+new Date(Date.now()+days*864e5).toLocaleDateString()+' ('+days+' days)');
+li('Fee if kept: set by the program and shown before you sign');li('If you sell from a declared wallet, holders can claim the collateral.');
+extra(errs);errs.forEach(e=>li(e,true));const ok=!errs.length&&$('ack').checked;$('lock').disabled=!(ok&&PROGRAM_ID);
+$('lockmsg').textContent=PROGRAM_ID?(ok?'Ready to sign in your wallet.':'Finish the review above.'):'Locking SOL opens after the program is audited and deployed. You can prepare your oath now.'}
+['cname','ctick','cmint','cw','ccol','cdays','ack'].forEach(i=>{$(i).addEventListener('input',review);$(i).addEventListener('change',review)});
+$('lock').onclick=()=>toast('The transaction builder is not connected yet.');
+let dt='My oaths';function dash(){$('dpanel').textContent=key?'No oaths found for your wallet. Records appear here once the program is live.':'Connect your wallet to see your oaths and claims.'}
+$('dtabs').append(...['My oaths','Active','Broken','Completed','My claims'].map(n=>{const b=document.createElement('button');b.className='btn ghost';b.textContent=n;b.setAttribute('aria-pressed',n===dt);b.onclick=()=>{dt=n;[...$('dtabs').children].forEach(c=>c.setAttribute('aria-pressed',c===b));dash()};return b}));
+$('lkb').onclick=()=>{const a=$('lk').value.trim();if(!B58.test(a)){toast('Enter a valid Solana address.');return}window.open(sol('account/'+a),'_blank','noopener')};
+render();
+const RPCE=(m,p)=>fetch(RPC,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({jsonrpc:'2.0',id:1,method:m,params:p})}).then(r=>r.json()).then(j=>{if(j.error)throw Object.assign(new Error(j.error.message),{rpc:true});return j.result});
+function extra(errs){if(mi==='err')errs.push('This address is not a token mint on '+CLUSTER+'.');else if(mi==='net')li('Could not reach '+CLUSTER+' to verify the mint.');else if(mi){li('Mint verified: supply '+mi.supply.toLocaleString()+', '+mi.dec+' decimals');if(hold!=null)li('Your declared wallets hold '+hold.toLocaleString()+' ('+(mi.supply?hold/mi.supply*100:0).toFixed(2)+'% of supply)')}}
+function verify(){clearTimeout(vt);mi=null;hold=null;vt=setTimeout(async()=>{const m=$('cmint').value.trim();if(!B58.test(m)){review();return}const my=++vseq;try{const s=(await RPCE('getTokenSupply',[m])).value;if(my!==vseq)return;mi={supply:+s.uiAmount||0,dec:s.decimals};
+try{const ws=(key?[key]:[]).concat($('cw').value.split(/\s+/).filter(w=>B58.test(w)));let t=0;for(const w of ws){const r=await RPCE('getTokenAccountsByOwner',[w,{mint:m},{encoding:'jsonParsed'}]);for(const a of r.value)t+=a.account.data.parsed.info.tokenAmount.uiAmount||0}hold=t}catch(e){hold=null}}catch(e){mi=e.rpc?'err':'net'}if(my===vseq)review()},600)}
+$('cmint').addEventListener('input',verify);$('cw').addEventListener('input',verify);
+async function slot(){try{$('slot').textContent=' · '+CLUSTER+' slot '+(await RPCE('getSlot',[])).toLocaleString()}catch(e){$('slot').textContent=''}}slot();setInterval(slot,20000);
+function sim(){const col=Math.max(0,+$('sc').value),rows=$('sl').value.split('\n').map(l=>l.split(',').map(s=>s.trim())).filter(r=>r[0]&&r.length>=3).map(r=>{const b=+r[1],h=+r[2],role=(r[3]||'').toLowerCase();let st='Eligible',w=0;if(!(b>0)||!(h>=0))st='Invalid row';else if(role==='creator'||role==='pool')st='Excluded: '+role;else if(h<24)st='Held under 24h';else w=b*Math.min(h,168)/168;return{n:r[0],st,w}}),T=rows.reduce((a,r)=>a+r.w,0);
+$('sb').textContent='';let paid=0;rows.forEach(r=>{const sh=T?r.w/T:0,p=Math.floor(col*sh*1e6)/1e6;paid+=p;const tr=document.createElement('tr');[r.n,r.st,r.w?(sh*100).toFixed(2)+'%':'—',r.w?p.toFixed(6)+' SOL':'—'].forEach(t=>{const td=document.createElement('td');td.textContent=t;tr.append(td)});$('sb').append(tr)});
+$('sn').textContent=T?'Paid '+paid.toFixed(6)+' of '+col+' SOL. Rounding leaves '+(col-paid).toFixed(6)+' SOL.':'No eligible holders.'}
+$('sl').addEventListener('input',sim);$('sc').addEventListener('input',sim);sim();
+const ITEMS=[['Create an oath','#create'],['Dashboard','#dash'],['Payout simulator','#sim'],['Payout estimate','#claim'],['Oath card','#card'],['Rules','#rules'],['FAQ','#faq'],['How it works','#how']];
+function cp(o){$('cp').classList.toggle('on',o);if(o){$('cpi').value='';cpl();$('cpi').focus()}}
+function cpl(){const q=$('cpi').value.toLowerCase();$('cpl').textContent='';ITEMS.filter(i=>i[0].toLowerCase().includes(q)).forEach(i=>{const a=document.createElement('a');a.href=i[1];a.textContent=i[0];a.onclick=()=>cp(false);$('cpl').append(a)})}
+$('cpi').oninput=cpl;$('cpi').onkeydown=e=>{if(e.key==='Enter'){const a=$('cpl').firstChild;if(a){a.click();location.hash=a.getAttribute('href')}}};
+$('cp').onclick=e=>{if(e.target===$('cp'))cp(false)};$('kbtn').onclick=()=>cp(true);
+addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();cp(true)}if(e.key==='Escape')cp(false)});
+</script></body></html>
